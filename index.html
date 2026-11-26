@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>四级“真”万能模板（进阶版）分模块背诵与默写</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      color: #fff;
+      padding: 20px 16px;
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.18);
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+    header p {
+      margin: 0;
+      font-size: 0.9rem;
+      opacity: 0.92;
+    }
+    .top-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 18px 0 14px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .module-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .mod-pill {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+    .mod-pill:hover { border-color: #93c5fd; }
+    .mod-pill.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .mod-pill .mod-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: block;
+    }
+    .mod-pill .mod-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-header h2 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .badge-success { background: var(--success-soft); color: var(--success); }
+    .badge-warn { background: var(--warn-soft); color: var(--warn); }
+    .en-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-size: 1.03rem;
+      font-family: Georgia, "Times New Roman", serif;
+      margin: 10px 0;
+    }
+    .zh-box {
+      color: #475569;
+      font-size: 0.93rem;
+      margin: 6px 0 12px;
+    }
+    .slot {
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 700;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.92rem;
+    }
+    .sub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .sub-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #fcfdff;
+      font-size: 0.9rem;
+    }
+    .sub-item strong { color: var(--primary); }
+    .tip-box {
+      background: var(--warn-soft);
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      margin-top: 12px;
+    }
+    .btn {
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-success { background: var(--success); }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 12px;
+    }
+    .cloze-word {
+      display: inline-block;
+      min-width: 80px;
+      border: none;
+      border-bottom: 2px solid var(--primary);
+      background: #eff6ff;
+      padding: 2px 6px;
+      margin: 2px 3px;
+      font-size: 0.96rem;
+      font-family: Georgia, serif;
+      text-align: center;
+      border-radius: 4px 4px 0 0;
+      outline: none;
+    }
+    .cloze-word.ok {
+      border-bottom-color: var(--success);
+      background: var(--success-soft);
+      color: var(--success);
+    }
+    .cloze-word.err {
+      border-bottom-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    textarea {
+      width: 100%;
+      min-height: 115px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 1rem;
+      font-family: Georgia, serif;
+      line-height: 1.6;
+      outline: none;
+      resize: vertical;
+    }
+    textarea:focus { border-color: var(--primary); }
+    .diff-result {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-family: Georgia, serif;
+      line-height: 1.85;
+    }
+    .w-ok { color: var(--success); font-weight: 600; }
+    .w-err { color: var(--danger); text-decoration: line-through; margin-right: 3px; }
+    .w-fix { color: var(--primary); font-weight: 700; background: #dbeafe; padding: 0 4px; border-radius: 4px; }
+    .spelling-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      margin: 4px;
+      background: #fff;
+      font-size: 0.88rem;
+    }
+    .spelling-chip code {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.94rem;
+    }
+    select, input[type="text"] {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    .hidden { display: none; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      padding: 20px 0 36px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>四级“真”万能模板（进阶版）· 分模块背诵与默写工坊</h1>
+      <p>基于 B 站 BV1Uzt36pEpB 整理（已修正原课件小瑕疵） · 目标 70~80 分 · 控词 160~175 词安全区</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="top-tabs">
+      <button class="tab-btn active" onclick="switchMode('study', this)">📖 分模块背诵</button>
+      <button class="tab-btn" onclick="switchMode('cloze', this)">🧩 挖空填空练</button>
+      <button class="tab-btn" onclick="switchMode('dictation', this)">✍️ 盲默 + 逐词纠错</button>
+      <button class="tab-btn" onclick="switchMode('spelling', this)">🔤 12 个易错词特训</button>
+      <button class="tab-btn" onclick="switchMode('exams', this)">🎯 四级真题拼接实战</button>
+    </div>
+
+    <div id="module-nav" class="module-nav"></div>
+    <div id="main-area"></div>
+  </main>
+
+  <footer>
+    本地自动保存各模块默写打卡次数 · 建议每个模块连续盲默 5 遍直到肌肉记忆
+  </footer>
+
+<script>
+const MODULES = [
+  {
+    id: "m1",
+    short: "模块一：开头",
+    title: "模块一：开头模块（背景 + 4选1切入）",
+    words: "约 25 词",
+    mnemonic: "口诀：社会发展快，XX 很重要，自然思考啥？",
+    coreEn: "With the rapid development of society, [XX] becomes increasingly important for people. It is quite natural for us to ponder why people need it.",
+    coreZh: "随着社会的快速发展，【XX】对人们变得越来越重要。我们自然而然地会思考人们为什么需要它。",
+    clozePrompt: "With the rapid {development} of society, [XX] {becomes} {increasingly} important for people. It is quite {natural} for us to {ponder} why people need it.",
+    dictationTarget: "With the rapid development of society, [XX] becomes increasingly important for people. It is quite natural for us to ponder why people need it.",
+    dictationHintZh: "随着社会的快速发展，[XX] 对人们变得越来越重要。我们自然而然地会思考人们为什么需要它。（注：[XX] 处可用 it 或保留 [XX]）",
+    optionsTitle: "第二句尾【思考切入点 4 选 1】",
+    options: [
+      { label: "① 通用型（80%题）", en: "why people need it.", zh: "人们为什么需要它" },
+      { label: "② 利弊争议类", en: "the pros and cons of it.", zh: "它的利弊" },
+      { label: "③ 科技/工具类", en: "how to use it properly.", zh: "如何正确使用它" },
+      { label: "④ 建议/目标类", en: "how to achieve this goal.", zh: "如何达成这一目标" }
+    ],
+    tips: "主谓一致提醒：[XX] 是单数名词或动名词短语（如 academic writing / opening libraries）时用 becomes；复数名词用 become。正式作文写 It is，不写 It's。"
+  },
+  {
+    id: "m2",
+    short: "模块二：衔接",
+    title: "模块二：衔接模块（承上启下 + 路标词）",
+    words: "约 12 词",
+    mnemonic: "口诀：以下理由，解释我对这件事的观点。",
+    coreEn: "The following reasons can account for my perspective on this matter.",
+    coreZh: "以下理由能够解释我对这件事的观点。",
+    clozePrompt: "The {following} {reasons} can {account} for my {perspective} on this {matter}.",
+    dictationTarget: "The following reasons can account for my perspective on this matter.",
+    dictationHintZh: "以下理由能够解释我对这件事的观点。",
+    optionsTitle: "例外衔接 & 固定路标词",
+    options: [
+      { label: "论证类（99%通用）", en: "The following reasons can account for my perspective on this matter.", zh: "以下理由能够解释我对这件事的观点。" },
+      { label: "介绍/图表/通知类", en: "The following details are about this event / notice / activity / chart / data.", zh: "以下细节是关于此事件/通知/活动/图表/数据的。" },
+      { label: "固定路标词骨架", en: "First of all, ... -> In addition, ... -> Last but not least, ...", zh: "论点1 -> 论点2 -> 结尾段" }
+    ],
+    tips: "“众所周知”(It is well-known that...) 偏模板化，字数够时不要写，字数不够时再加。"
+  },
+  {
+    id: "m3",
+    short: "模块三：论点 1",
+    title: "模块三：论点 1 —— 观点表达与辩证（知）",
+    words: "约 55~75 词",
+    mnemonic: "口诀：毫无疑问它有益 → 大数据说好 → 5选1展开 → 有人反对有弊 → 只要方向对就能促发展。",
+    coreEn: "First of all, there is no doubt that [XX] is beneficial. Based on big data, most people think it has many advantages. On the other hand, some people hold the opposite view. They insist that [XX] will have negative impacts in the long run. However, as long as [XX] is used in the right direction, these positive effects will promote our future growth.",
+    coreZh: "首先，毫无疑问【XX】是有益的。基于大数据，大多数人认为它有许多优点。（按五大话题选1句展开）。另一方面，有些人持相反观点，他们坚称从长远来看【XX】会产生负面影响。然而，只要【XX】被用于正确的方向，这些积极影响将会促进我们的未来发展。",
+    clozePrompt: "First of all, there is no {doubt} that [XX] is {beneficial}. Based on big data, most people think it has many {advantages}. On the other hand, some people hold the {opposite} view. They {insist} that [XX] will have {negative} {impacts} in the long run. However, as long as [XX] is used in the right {direction}, these {positive} effects will {promote} our future growth.",
+    dictationTarget: "First of all, there is no doubt that [XX] is beneficial. Based on big data, most people think it has many advantages. On the other hand, some people hold the opposite view. They insist that [XX] will have negative impacts in the long run. However, as long as [XX] is used in the right direction, these positive effects will promote our future growth.",
+    dictationHintZh: "首先，毫无疑问[XX]是有益的。基于大数据，大多数人认为它有很多优点。另一方面，有些人持相反观点，他们坚称[XX]从长远来看会产生负面影响。然而，只要[XX]被用于正确的方向，这些积极影响将促进我们的未来发展。",
+    optionsTitle: "五大高频话题【正面展开句 5 选 1】",
+    options: [
+      { label: "1. 科技发展", en: "[XX] will help people enjoy a more convenient life and improve work efficiency, making our society more developed.", zh: "助力享受更便捷生活、提升工作效率，推动社会更繁荣发展。" },
+      { label: "2. 社会问题", en: "It will help people enjoy a more convenient life and build a more harmonious society, making our life better and more meaningful.", zh: "享受更便利生活、构建更和谐社会，让生活更美好有意义。" },
+      { label: "3. 传统文化", en: "[XX] will help people understand our history and enhance cultural confidence, making our spiritual world richer.", zh: "了解历史、增强文化自信，使精神世界更丰富多彩。" },
+      { label: "4. 校园生活", en: "[XX] will help us relieve academic pressure and make more like-minded friends, making our campus life more colorful.", zh: "缓解学业压力、结交志同道合的朋友，让校园生活更多彩。" },
+      { label: "5. 校园学习", en: "[XX] will help us master professional knowledge and improve learning efficiency, making our study more efficient.", zh: "掌握专业知识、提高学习效率，使学习更加高效。" }
+    ],
+    tips: "注意词数控制！如果全篇加上论据二超过 180 词，可以把反方部分精简到 in the long run，或把五大话题句里的 making... 分词短语省掉。"
+  },
+  {
+    id: "m4",
+    short: "模块四：论点 2",
+    title: "模块四：论点 2 —— 措施与行动（行）",
+    words: "约 45~55 词",
+    mnemonic: "口诀：采取积极有效措施 → 一方面做好准备（such as doing）/ 部门立规矩 → 另一方面号召参与 / 求老师指导 → 发挥积极作用。",
+    coreEn: "In addition, we should take positive and effective measures for this matter. For one thing, we need to be fully prepared in daily study, such as making a clear study plan and setting specific goals. For another, we can ask teachers for guidance actively, so as to give full play to the positive role of [XX].",
+    coreZh: "此外，我们应针对此事采取积极有效的措施。一方面，我们需要在日常学习中做好充分准备，例如制定清晰的学习计划和设定具体目标。另一方面，我们可以主动寻求老师指导，从而充分发挥【XX】的积极作用。",
+    clozePrompt: "In addition, we should take {positive} and {effective} {measures} for this matter. For one thing, we need to be fully {prepared} in daily study, such as {making} a clear study plan and {setting} {specific} goals. For another, we can ask teachers for {guidance} actively, so as to give full {play} to the positive role of [XX].",
+    dictationTarget: "In addition, we should take positive and effective measures for this matter. For one thing, we need to be fully prepared in daily study, such as making a clear study plan and setting specific goals. For another, we can ask teachers for guidance actively, so as to give full play to the positive role of [XX].",
+    dictationHintZh: "（以命中率最高的校园专版练习）此外，我们应针对此事采取积极有效的措施。一方面，我们需要在日常学习中做好充分准备，例如制定清晰的学习计划、设定具体目标。另一方面，我们可以主动寻求老师指导，从而充分发挥[XX]的积极作用。",
+    optionsTitle: "三大场景措施模板（考场 3 选 1）",
+    options: [
+      { label: "A. 通用简版", en: "In addition, we should take positive and effective measures for this matter. For one thing, we need to be fully prepared in [XX], such as [doing A] and [doing B]. For another, we can call on people to participate together, so as to give full play to the positive role of [XX].", zh: "百搭任何题目，注意 such as 后用 doing。" },
+      { label: "B. 社会/科技专版", en: "In addition, we should take proactive and effective measures in response to this issue. On one hand, the relevant authorities should enhance their management practices and provide better support—for example, by establishing clear rules and offering necessary guidance. On the other hand, we can encourage more people to participate, thereby fully leveraging the positive role of [XX].", zh: "社会热点、AI、共享单车/图书馆开放等通用。" },
+      { label: "C. 校园学习/生活专版", en: "In addition, we should take positive and effective measures for this matter. For one thing, we need to be fully prepared in daily study (非学习类去掉study), such as making a clear study plan and setting specific goals. For another, we can ask teachers for guidance actively, so as to give full play to the positive role of [XX].", zh: "校园类高频命中（占近年真题六七成）。" }
+    ],
+    tips: "非谓语铁律：such as 和 by 后面必须接动名词 doing（making / setting / establishing / offering），千万不能写动词原形！"
+  },
+  {
+    id: "m5",
+    short: "模块五：论点 3",
+    title: "模块五：论点 3 —— 介绍类专用（替换论点 1）",
+    words: "约 55 词",
+    mnemonic: "口诀：众所周知它很棒 → 借机会介绍给你 → 在学习生活社会发展中不可替代 → 精神丰富与自我提升。",
+    coreEn: "It is well-known that [XX] is very nice and interesting. I would like to take this opportunity to introduce [XX] to you, and I am sure you will be interested in it. [XX] has always played an irreplaceable role in our study, life and social development, which can bring us spiritual enrichment and self-improvement.",
+    coreZh: "众所周知，【XX】非常出色且有趣。我想借此机会向你介绍【XX】，相信你会感兴趣。【XX】在我们的学习、生活及社会发展中始终发挥着不可替代的作用，能为我们带来精神上的丰富与自我提升。",
+    clozePrompt: "It is well-known that [XX] is very nice and interesting. I would like to take this {opportunity} to {introduce} [XX] to you, and I am sure you will be {interested} in it. [XX] has always played an {irreplaceable} role in our study, life and social {development}, which can bring us {spiritual} {enrichment} and self-improvement.",
+    dictationTarget: "It is well-known that [XX] is very nice and interesting. I would like to take this opportunity to introduce [XX] to you, and I am sure you will be interested in it. [XX] has always played an irreplaceable role in our study, life and social development, which can bring us spiritual enrichment and self-improvement.",
+    dictationHintZh: "众所周知，[XX]非常出色且有趣。我想借此机会向你介绍[XX]，相信你会感兴趣。[XX]在我们的学习、生活及社会发展中始终发挥着不可替代的作用，它能为我们带来精神上的丰富与自我提升。",
+    optionsTitle: "结尾二选一",
+    options: [
+      { label: "精神类/文化/阅读", en: "bring us spiritual enrichment and self-improvement", zh: "带来精神丰富与自我提升" },
+      { label: "运动/活动/实用类", en: "enrich our life and help us become better", zh: "充实我们的生活，帮助我们变得更好" }
+    ],
+    tips: "仅当题目要求介绍书、电影、节日、景点、校园活动、体育锻炼时，用本模块替换掉论点 1。"
+  },
+  {
+    id: "m6",
+    short: "模块六：结尾",
+    title: "模块六：结尾模块 —— “一扇窗”万能升华",
+    words: "约 22~38 词",
+    mnemonic: "口诀：最后同样重要，XX 就像一扇窗，为我们打开新世界，通过它能更好 A and B。",
+    coreEn: "Last but not least, [XX] is like a window opening a new world for us, through which we can better learn knowledge and solve problems.",
+    coreZh: "最后但同样重要的是，【XX】就像一扇窗，为我们打开一个新世界，通过它我们可以更好地学习知识和解决问题。",
+    clozePrompt: "Last but not least, [XX] is like a {window} {opening} a new world for us, {through} {which} we can better {learn} {knowledge} and {solve} {problems}.",
+    dictationTarget: "Last but not least, [XX] is like a window opening a new world for us, through which we can better learn knowledge and solve problems.",
+    dictationHintZh: "最后但同样重要的是，[XX] 就像一扇窗，为我们打开一个新世界，通过它我们可以更好地学习知识和解决问题。",
+    optionsTitle: "结尾能力【6 选 2】 & 凑字数尾巴",
+    options: [
+      { label: "① 学习类", en: "learn knowledge", zh: "学习知识" },
+      { label: "② 实践/科技类", en: "solve problems", zh: "解决问题" },
+      { label: "③ 校园人际类", en: "handle interpersonal relationships", zh: "处理人际关系" },
+      { label: "④ 个人成长类", en: "face the future", zh: "面对未来" },
+      { label: "⑤ 社会公益类", en: "help others", zh: "帮助他人" },
+      { label: "⑥ 文化交流类", en: "understand Chinese and Western culture", zh: "理解中西方文化" }
+    ],
+    tips: "如果写到结尾总字数还不到 140 词，直接在末尾加逗号接：, so that I can better face everything in life and do better."
+  }
+];
+
+const SPELLING_WORDS = [
+  { w: "development", zh: "发展" },
+  { w: "increasingly", zh: "日益、越来越" },
+  { w: "ponder", zh: "思考、斟酌" },
+  { w: "perspective", zh: "观点、视角" },
+  { w: "beneficial", zh: "有益的" },
+  { w: "advantages", zh: "优点（复数）" },
+  { w: "harmonious", zh: "和谐的" },
+  { w: "efficiency", zh: "效率" },
+  { w: "authorities", zh: "有关部门" },
+  { w: "guidance", zh: "指导" },
+  { w: "interpersonal", zh: "人际的" },
+  { w: "irreplaceable", zh: "不可替代的" }
+];
+
+const EXAM_DEMOS = [
+  {
+    id: "e1",
+    name: "2025年12月真题 · 学术写作是否必修（校园学习+辩证）",
+    prompt: "Suppose it is proposed that all university students should be required to learn academic writing. Write a response stating what you think of the proposal. (120–180 words)",
+    xx: "academic writing",
+    ponder: "why we need it.",
+    m1_body: "First of all, there is no doubt that academic writing is beneficial. Based on big data, most students think it has many advantages. It will help us master professional knowledge and improve learning efficiency. On the other hand, some people insist that too much writing may bring negative impacts. However, as long as it is used properly, it will promote our future growth.",
+    m2_body: "In addition, we should take effective measures for this matter. For one thing, we need to be prepared in daily study, such as making a clear study plan. For another, we can ask teachers for guidance actively to give full play to its positive role.",
+    end_ab: "learn knowledge and solve problems."
+  },
+  {
+    id: "e2",
+    name: "2024年6月第1套 · 大学图书馆是否对公众开放（社会/校园政策+利弊）",
+    prompt: "Suppose your university is seeking students' opinions on whether university libraries should be open to the public. Express your view. (120–180 words)",
+    xx: "opening university libraries to the public",
+    ponder: "the pros and cons of it.",
+    m1_body: "First of all, there is no doubt that opening university libraries is beneficial. Based on big data, most people think it has many advantages, helping citizens build a more harmonious society. On the other hand, some people hold the opposite view, insisting that it may bring pressure to campus management. However, as long as it is guided properly, it will benefit social harmony.",
+    m2_body: "In addition, relevant authorities should take proactive measures. On one hand, they should establish clear rules and offer necessary guidance. On the other hand, we can encourage people to respect campus order, thereby leveraging its positive role.",
+    end_ab: "learn knowledge and help others."
+  },
+  {
+    id: "e3",
+    name: "2025年12月第1套 · 学生会如何丰富校园生活（校园生活+措施）",
+    prompt: "Suppose the student union of your university is collecting opinions on improving its work for the coming year. Suggest how it can better enrich student life. (120–180 words)",
+    xx: "enriching student life",
+    ponder: "how to achieve this goal.",
+    m1_body: "First of all, there is no doubt that colorful campus activities are beneficial. Most students think they have many advantages, helping us relieve academic pressure and make more like-minded friends. As long as these activities are organized properly, they will support our future growth.",
+    m2_body: "In addition, we should take effective measures for this matter. For one thing, the student union should be fully prepared in daily work, such as making a clear plan and setting specific goals. For another, we can call on classmates to participate together and ask teachers for guidance, so as to give full play to their positive role.",
+    end_ab: "handle interpersonal relationships and face the future."
+  }
+];
+
+let currentMode = "study";
+let currentModId = "m1";
+
+function getStats() {
+  try { return JSON.parse(localStorage.getItem("cet4_tpl_stats") || "{}"); }
+  catch { return {}; }
+}
+function bumpStat(modId) {
+  const s = getStats();
+  s[modId] = (s[modId] || 0) + 1;
+  localStorage.setItem("cet4_tpl_stats", JSON.stringify(s));
+}
+
+function formatSlots(text) {
+  return text.replace(/\[([^\]]+)\]/g, '<span class="slot">[$1]</span>');
+}
+
+function switchMode(mode, btn) {
+  currentMode = mode;
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  render();
+}
+
+function selectMod(id) {
+  currentModId = id;
+  render();
+}
+
+function renderNav() {
+  const nav = document.getElementById("module-nav");
+  if (currentMode === "spelling" || currentMode === "exams") {
+    nav.classList.add("hidden");
+    return;
+  }
+  nav.classList.remove("hidden");
+  const stats = getStats();
+  nav.innerHTML = MODULES.map(m => `
+    <button class="mod-pill ${m.id === currentModId ? "active" : ""}" onclick="selectMod('${m.id}')">
+      <span class="mod-title">${m.short}</span>
+      <span class="mod-meta">${m.words} · 已默 ${stats[m.id] || 0} 遍</span>
+    </button>
+  `).join("");
+}
+
+function render() {
+  renderNav();
+  const area = document.getElementById("main-area");
+  const mod = MODULES.find(m => m.id === currentModId);
+
+  if (currentMode === "study") {
+    area.innerHTML = `
+      <div class="card">
+        <div class="card-header">
+          <h2>${mod.title}</h2>
+          <span class="badge">${mod.words}</span>
+        </div>
+        <div class="en-box">${formatSlots(mod.coreEn)}</div>
+        <div class="zh-box"><strong>中文释义：</strong>${mod.coreZh}</div>
+        <div class="zh-box"><strong>记忆节奏：</strong>${mod.mnemonic}</div>
+        <h3 style="font-size:0.98rem;margin:16px 0 6px;">${mod.optionsTitle}</h3>
+        <div class="sub-grid">
+          ${mod.options.map(o => `
+            <div class="sub-item">
+              <div><strong>${o.label}</strong></div>
+              <div style="font-family:Georgia,serif;margin:4px 0;">${formatSlots(o.en)}</div>
+              <div style="color:var(--muted);font-size:0.84rem;">${o.zh}</div>
+            </div>
+          `).join("")}
+        </div>
+        <div class="tip-box"><strong>避坑提醒：</strong>${mod.tips}</div>
+        <div class="btn-row">
+          <button class="btn" onclick="switchMode('cloze', document.querySelectorAll('.tab-btn')[1])">去练这个模块的挖空填空 →</button>
+          <button class="btn btn-outline" onclick="switchMode('dictation', document.querySelectorAll('.tab-btn')[2])">直接盲默这个模块 →</button>
+        </div>
+      </div>
+    `;
+  } else if (currentMode === "cloze") {
+    const parts = mod.clozePrompt.split(/(\{[^}]+\})/g);
+    let idx = 0;
+    const html = parts.map(p => {
+      if (p.startsWith("{") && p.endsWith("}")) {
+        const ans = p.slice(1, -1);
+        const hint = ans[0] + "_".repeat(Math.max(2, ans.length - 1));
+        idx++;
+        return `<input class="cloze-word" data-ans="${ans}" placeholder="${hint}" style="width:${Math.max(85, ans.length * 10 + 18)}px" />`;
+      }
+      return formatSlots(p);
+    }).join("");
+    area.innerHTML = `
+      <div class="card">
+        <div class="card-header">
+          <h2>🧩 ${mod.short} · 核心词挖空练</h2>
+          <span class="badge">填入首字母提示词</span>
+        </div>
+        <div class="zh-box">${mod.coreZh}</div>
+        <div class="en-box" id="cloze-box" style="line-height:2.2;">${html}</div>
+        <div class="btn-row">
+          <button class="btn" onclick="checkCloze()">检查填空</button>
+          <button class="btn btn-outline" onclick="revealCloze()">显示答案</button>
+          <button class="btn btn-outline" onclick="render()">清空重填</button>
+        </div>
+        <div id="cloze-msg" style="margin-top:10px;font-weight:600;"></div>
+      </div>
+    `;
+  } else if (currentMode === "dictation") {
+    const count = getStats()[mod.id] || 0;
+    area.innerHTML = `
+      <div class="card">
+        <div class="card-header">
+          <h2>✍️ ${mod.short} · 全句盲默纠错</h2>
+          <span class="badge badge-success">本模块已打卡 ${count} 遍</span>
+        </div>
+        <div class="zh-box"><strong>请根据中文默写英文：</strong><br/>${mod.dictationHintZh}</div>
+        <textarea id="dict-input" placeholder="在这里默写英文（[XX] 处可直接输入 [XX] 或 it）..."></textarea>
+        <div class="btn-row">
+          <button class="btn" onclick="checkDictation()">提交批改 & 打卡 +1</button>
+          <button class="btn btn-outline" onclick="document.getElementById('dict-ref').classList.toggle('hidden')">偷看/核对原句</button>
+        </div>
+        <div id="dict-ref" class="en-box hidden" style="margin-top:12px;">${formatSlots(mod.dictationTarget)}</div>
+        <div id="dict-diff"></div>
+      </div>
+    `;
+  } else if (currentMode === "spelling") {
+    area.innerHTML = `
+      <div class="card">
+        <div class="card-header">
+          <h2>🔤 模板 12 个高频易错词特训</h2>
+          <span class="badge badge-warn">拼错1个扣2~3分</span>
+        </div>
+        <p style="margin-top:0;color:var(--muted);font-size:0.9rem;">先看中文把 12 个词全部拼一遍，再点击核对；考前务必用手抄 10 遍。</p>
+        <div class="sub-grid">
+          ${SPELLING_WORDS.map((item, i) => `
+            <div class="sub-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <span><strong>${i + 1}.</strong> ${item.zh}</span>
+              <input type="text" class="sp-in" data-ans="${item.w}" placeholder="输入英文拼写" style="width:150px;" />
+            </div>
+          `).join("")}
+        </div>
+        <div class="btn-row">
+          <button class="btn" onclick="checkSpelling()">核对拼写</button>
+          <button class="btn btn-outline" onclick="revealSpelling()">显示全部答案</button>
+        </div>
+        <div id="sp-msg" style="margin-top:10px;font-weight:600;"></div>
+      </div>
+    `;
+  } else if (currentMode === "exams") {
+    area.innerHTML = `
+      <div class="card">
+        <div class="card-header">
+          <h2>🎯 四级真题拼接实战（实时字数检测）</h2>
+          <span class="badge">目标 150~175 词</span>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
+          <label><strong>选择真题：</strong></label>
+          <select id="exam-sel" onchange="loadExam(this.value)">
+            ${EXAM_DEMOS.map((e, i) => `<option value="${i}">${e.name}</option>`).join("")}
+          </select>
+        </div>
+        <div id="exam-display"></div>
+      </div>
+    `;
+    loadExam(0);
+  }
+}
+
+function checkCloze() {
+  const inputs = document.querySelectorAll(".cloze-word");
+  let ok = 0;
+  inputs.forEach(inp => {
+    const val = inp.value.trim().toLowerCase();
+    const ans = inp.dataset.ans.toLowerCase();
+    inp.classList.remove("ok", "err");
+    if (val === ans) { inp.classList.add("ok"); ok++; }
+    else { inp.classList.add("err"); }
+  });
+  const msg = document.getElementById("cloze-msg");
+  msg.textContent = ok === inputs.length
+    ? `全部正确 (${ok}/${inputs.length})！可以去挑战盲默了。`
+    : `答对 ${ok}/${inputs.length} 个空，标红处请重新核对拼写。`;
+  msg.style.color = ok === inputs.length ? "var(--success)" : "var(--danger)";
+}
+
+function revealCloze() {
+  document.querySelectorAll(".cloze-word").forEach(inp => {
+    inp.value = inp.dataset.ans;
+    inp.classList.remove("err");
+    inp.classList.add("ok");
+  });
+}
+
+function normalizeWords(str) {
+  return str
+    .replace(/\[xx\]/gi, "xx")
+    .replace(/[^\w\s'-]/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+}
+
+function checkDictation() {
+  const mod = MODULES.find(m => m.id === currentModId);
+  const userRaw = document.getElementById("dict-input").value;
+  if (!userRaw.trim()) return;
+  const target = normalizeWords(mod.dictationTarget);
+  const got = normalizeWords(userRaw);
+
+  let okCount = 0;
+  const len = Math.max(target.length, got.length);
+  const chips = [];
+  for (let i = 0; i < len; i++) {
+    const t = target[i] || "";
+    const g = got[i] || "";
+    if (t.toLowerCase() === g.toLowerCase() || (t.toLowerCase() === "xx" && g)) {
+      okCount++;
+      chips.push(`<span class="w-ok">${g || t}</span>`);
+    } else if (!g) {
+      chips.push(`<span class="w-fix">[漏: ${t}]</span>`);
+    } else if (!t) {
+      chips.push(`<span class="w-err">${g}</span>`);
+    } else {
+      chips.push(`<span class="w-err">${g}</span><span class="w-fix">${t}</span>`);
+    }
+  }
+  bumpStat(mod.id);
+  renderNav();
+  const rate = Math.round((okCount / target.length) * 100);
+  document.getElementById("dict-diff").innerHTML = `
+    <div class="diff-result">
+      <div style="font-family:sans-serif;margin-bottom:8px;font-weight:700;">
+        准确率：${rate}%（${okCount}/${target.length} 词） · 已累计默写 ${getStats()[mod.id]} 遍
+      </div>
+      <div>${chips.join(" ")}</div>
+    </div>
+  `;
+}
+
+function checkSpelling() {
+  const ins = document.querySelectorAll(".sp-in");
+  let ok = 0;
+  ins.forEach(inp => {
+    const v = inp.value.trim().toLowerCase();
+    const a = inp.dataset.ans.toLowerCase();
+    if (v === a) {
+      inp.style.borderColor = "var(--success)";
+      inp.style.background = "var(--success-soft)";
+      ok++;
+    } else {
+      inp.style.borderColor = "var(--danger)";
+      inp.style.background = "var(--danger-soft)";
+    }
+  });
+  const msg = document.getElementById("sp-msg");
+  msg.textContent = `拼写正确 ${ok}/${ins.length} 个。`;
+  msg.style.color = ok === ins.length ? "var(--success)" : "var(--danger)";
+}
+
+function revealSpelling() {
+  document.querySelectorAll(".sp-in").forEach(inp => {
+    inp.value = inp.dataset.ans;
+    inp.style.borderColor = "var(--success)";
+    inp.style.background = "var(--success-soft)";
+  });
+}
+
+function loadExam(idx) {
+  const e = EXAM_DEMOS[idx];
+  const p1 = `With the rapid development of society, ${e.xx} becomes increasingly important for people. It is quite natural for us to ponder ${e.ponder} The following reasons can account for my perspective on this matter.`;
+  const p2 = `${e.m1_body} ${e.m2_body}`;
+  const p3 = `Last but not least, ${e.xx} is like a window opening a new world for us, through which we can better ${e.end_ab}`;
+  const full = `${p1}\n\n${p2}\n\n${p3}`;
+  const wc = full.trim().split(/\s+/).length;
+
+  document.getElementById("exam-display").innerHTML = `
+    <div class="tip-box" style="margin-top:0;margin-bottom:12px;">
+      <strong>真题题目：</strong>${e.prompt}
+    </div>
+    <div style="margin-bottom:8px;">
+      <span class="badge badge-success">当前实测词数：${wc} 词（四级要求 120~180 词）</span>
+    </div>
+    <div class="en-box">
+      <p style="margin-top:0;"><strong>【模块1 开头 + 模块2 衔接】</strong><br/>${p1}</p>
+      <p><strong>【模块3 论点1 + 模块4 论点2】</strong><br/>${p2}</p>
+      <p style="margin-bottom:0;"><strong>【模块6 结尾】</strong><br/>${p3}</p>
+    </div>
+  `;
+}
+
+render();
+</script>
+</body>
+</html>
